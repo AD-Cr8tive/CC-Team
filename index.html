@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cruo Cube Team</title>
+    <link rel="shortcut icon" href="./logo.png" type="image/x-icon" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap");
+
+      * {
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at top left, #0f172a, #1e1b4b);
+        overflow-x: hidden;
+        font-family: "Vazirmatn", sans-serif;
+        color: #fff;
+        min-height: 100vh;
+        position: relative;
+      }
+
+      /* افکت ذرات پس‌زمینه */
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.15) 2px,
+          transparent 2px
+        );
+        background-size: 100px 100px;
+        animation: moveStars 20s linear infinite;
+        z-index: 0;
+        opacity: 0.25;
+        pointer-events: none; /* اختیاری ولی توصیه‌شده */
+      }
+
+      @keyframes moveStars {
+        from {
+          transform: translate(0, 0);
+        }
+        to {
+          transform: translate(-50px, -50px);
+        }
+      }
+
+      .logo-placeholder {
+        width: 200px;
+        height: 200px;
+        margin: 60px auto 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .logo-placeholder img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 25px rgba(150, 120, 255, 0.6));
+        animation: floatLogo 5s ease-in-out infinite;
+      }
+
+      @keyframes floatLogo {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 50px;
+        padding: 20px 40px 40px; /* ← قبلاً 100px بود، حالا کمتر شد */
+        position: relative;
+        z-index: 2;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 25px;
+        width: 300px;
+        padding: 25px;
+        text-align: center;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 0 30px rgba(150, 120, 255, 0.25);
+        position: relative;
+        transform-style: preserve-3d;
+        transform: perspective(800px) rotateX(0deg) rotateY(0deg);
+        animation: fadeInUp 1.2s ease forwards;
+        opacity: 0;
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(40px) scale(0.9);
+          filter: blur(6px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: blur(0);
+        }
+      }
+
+      .card:hover {
+        transform: perspective(800px) rotateX(6deg) rotateY(-6deg) scale(1.05);
+        box-shadow: 0 0 40px rgba(175, 140, 255, 0.45);
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 25px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.15),
+          rgba(255, 255, 255, 0.02)
+        );
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .card:hover::after {
+        opacity: 1;
+      }
+
+      .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.4);
+        object-fit: cover;
+        margin-bottom: 15px;
+        box-shadow: 0 0 25px rgba(150, 120, 255, 0.4);
+        transition: transform 0.4s ease;
+      }
+
+      .card:hover .avatar {
+        transform: scale(1.08);
+      }
+
+      h2 {
+        margin: 10px 0 5px;
+        font-size: 22px;
+        font-weight: 600;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+      }
+
+      .info {
+        margin-top: 10px;
+      }
+
+      .info-label {
+        font-weight: bold;
+        color: #b3b3ff;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+
+      .info a {
+        display: inline-block;
+        margin: 5px 0;
+        color: #a0d0ff;
+        text-decoration: none;
+        font-size: 15px;
+        position: relative;
+      }
+
+      .info a::before {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background: #a0d0ff;
+        transition: width 0.3s ease;
+      }
+
+      .info a:hover::before {
+        width: 100%;
+      }
+
+      .skills {
+        margin-top: 15px;
+        font-size: 14px;
+        line-height: 1.8;
+        color: #e0e0ff;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        padding-top: 10px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 15px;
+        font-size: 13px;
+        opacity: 0.8;
+        z-index: 2;
+        position: relative;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="logo-placeholder">
+      <img src="./logo.png" alt="Cruo Cube Logo" />
+    </div>
+
+    <div class="container">
+      <!-- نفر اول -->
+      <div class="card">
+        <img src="./dani.jpg" alt="Danial" class="avatar" />
+        <h2>Danial</h2>
+        <div class="info">
+          <div class="info-label">اینستاگرام:</div>
+          <a href="https://instagram.com/__danial_alinejad__" target="_blank"
+            >@__danial_alinejad__</a
+          >
+          <div class="info-label">تلگرام:</div>
+          <a href="https://t.me/danial_alinejad" target="_blank"
+            >@danial_alinejad</a
+          >
+          <div class="info-label">شماره تماس:</div>
+          <a href="tel:09101422120">09101422120</a>
+        </div>
+        <div class="skills">
+          🎮 متخصص بازی‌سازی از سطح پایه تا پیشرفته ، ادیتور حرفه ای ، ایده
+          پرداز
+        </div>
+      </div>
+
+      <!-- نفر دوم -->
+      <div class="card">
+        <img src="./arshia.jpg" alt="Arshia" class="avatar" />
+        <h2>Arshia</h2>
+        <div class="info">
+          <div class="info-label">اینستاگرام:</div>
+          <a href="https://instagram.com/arshia_mogoyi" target="_blank"
+            >@arshia_mogoyi</a
+          >
+          <div class="info-label">تلگرام:</div>
+          <a href="https://t.me/MrRicharder" target="_blank">@MrRicharder</a>
+          <div class="info-label">شماره تماس:</div>
+          <a href="tel:09025923323">09025923323</a>
+        </div>
+        <div class="skills">
+          ،بازی‌ساز ، طراح فرانت سایت (ساده و سه بعدی)<br />
+          گرافیست ، ایده‌پرداز
+        </div>
+      </div>
+
+      <!-- نفر سوم -->
+      <div class="card">
+        <img src="./iliya.jpg" alt="Iliya" class="avatar" />
+        <h2>Iliya</h2>
+        <div class="info">
+          <div class="info-label">اینستاگرام:</div>
+          <a href="https://instagram.com/iliypinkman" target="_blank"
+            >@iliypinkman</a
+          >
+          <div class="info-label">تلگرام:</div>
+          <a href="https://t.me/FindThe_truth" target="_blank"
+            >@FindThe_truth</a
+          >
+          <div class="info-label">شماره تماس:</div>
+          <a href="tel:09109722213">09109722213</a>
+        </div>
+        <div class="skills">
+          برنامه‌نویس پایتون ، طراح سایت فول استک ، بازی ساز ، ایده پرداز
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2025 Cruo Cube Team — Designed with 💜 by the Team.</footer>
+  </body>
+</html>
